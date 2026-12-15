@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkHub — Case Study Product Manager · Nền tảng quản lý công việc & nhóm</title>
+<meta name="description" content="Case study Product Manager: WorkHub — nền tảng quản lý công việc dễ dùng như công cụ miễn phí, đủ mạnh cho quản lý cấp doanh nghiệp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E2A52; --navy-2:#16386B;
+  --blue:#1F6FEB; --blue-600:#2563EB; --blue-500:#3B82F6; --blue-100:#E6F0FE; --blue-50:#F2F7FF;
+  --ink:#1B2B44; --muted:#5A6B87; --line:#E2EBF8; --bg:#F6F9FF; --card:#FFFFFF;
+  --green:#16A34A; --green-bg:#E9F8EF; --red:#DC2626; --red-bg:#FDECEC; --amber:#B45309; --amber-bg:#FEF4E4;
+  --radius:16px; --shadow:0 10px 30px rgba(14,42,82,.08); --shadow-sm:0 4px 14px rgba(14,42,82,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;line-height:1.25;color:var(--navy)}
+a{color:var(--blue-600);text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+section.alt{background:#fff}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;color:var(--navy);white-space:nowrap;font-size:17px}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue-600),#0E2A52);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.5px}
+.nav-links{display:flex;gap:4px;margin-left:auto;white-space:nowrap}
+.nav-links a{font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 12px;border-radius:999px}
+.nav-links a:hover{color:var(--blue-600);background:var(--blue-50)}
+.nav-tag{margin-left:auto;background:var(--blue-100);color:var(--blue-600);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+@media(min-width:760px){.nav-tag{margin-left:12px}}
+@media(max-width:759px){.nav-tag{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:76px 0 64px;background:linear-gradient(180deg,#E9F2FE 0%,var(--bg) 70%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--blue-600);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--blue-500)}
+.hero h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:20px 0 16px;letter-spacing:-.5px}
+.hero h1 .accent{color:var(--blue-600)}
+.slogan{font-size:17px;color:var(--navy-2);font-weight:600;margin-bottom:10px}
+.hero p.lead{color:var(--muted);font-size:15.5px;max-width:520px}
+.meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0 0}
+.meta{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.meta .k{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.meta .v{font-family:'Plus Jakarta Sans';font-weight:700;color:var(--navy);font-size:15px;margin-top:3px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--navy-2);padding:6px 13px;border-radius:999px}
+
+/* Hero kanban mock */
+.mock{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#FBFDFF}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#D7E3F5}
+.mock-bar i:first-child{background:#FCA5A5}.mock-bar i:nth-child(2){background:#FCD34D}.mock-bar i:nth-child(3){background:#86EFAC}
+.mock-bar span{margin-left:8px;font-size:12px;color:var(--muted);font-weight:600}
+.mock-body{padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.kcol{background:var(--blue-50);border-radius:12px;padding:10px}
+.kcol h5{font-size:12px;color:var(--navy-2);padding:2px 6px 8px;display:flex;justify-content:space-between}
+.kcol h5 em{font-style:normal;color:var(--muted);font-weight:600}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;box-shadow:var(--shadow-sm)}
+.kcard .t{font-size:12.5px;font-weight:600;color:var(--navy);line-height:1.4}
+.kcard .foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.avatar{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#93C5FD,#1F6FEB)}
+.due{font-size:10.5px;font-weight:700;color:var(--amber);background:var(--amber-bg);padding:2px 7px;border-radius:999px}
+.due.ok{color:var(--green);background:var(--green-bg)}
+
+/* ---------- Section heads ---------- */
+.sec-head{margin-bottom:38px;max-width:760px}
+.sec-num{display:inline-flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;color:var(--blue-600);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.sec-num::before{content:"";width:28px;height:2px;background:var(--blue-500);border-radius:2px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:15.5px}
+
+/* generic cards grid */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.card h3{font-size:17px;margin-bottom:10px}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--blue-100);display:grid;place-items:center;margin-bottom:14px;color:var(--blue-600)}
+.card p,.card li{color:var(--muted);font-size:14.5px}
+.card ul{padding-left:18px;margin-top:8px}
+.card ul li{margin-bottom:6px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.tag.sme{background:var(--blue-100);color:var(--blue-600)}
+.tag.big{background:#EFE9FE;color:#6D28D9}
+
+/* quote */
+.quote{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#EAF2FF;border-radius:20px;padding:34px 36px;position:relative;overflow:hidden}
+.quote::before{content:"“";position:absolute;right:24px;top:-30px;font-family:'Plus Jakarta Sans';font-size:150px;opacity:.08;color:#fff}
+.quote p{font-size:17px;line-height:1.7;font-weight:500}
+.quote .src{margin-top:16px;font-size:13px;color:#B9CDF0;font-weight:600}
+.quote.light{background:var(--blue-50);border:1px solid var(--blue-100);color:var(--navy)}
+.quote.light p{color:var(--navy);font-weight:600}
+
+/* competitor table */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:15px 18px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--blue-50);font-family:'Plus Jakarta Sans';font-size:13px;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+td .strong{color:var(--green);font-weight:600}
+td .weak{color:var(--red);font-weight:500}
+tr:last-child td{border-bottom:none}
+.vendor{font-weight:700;color:var(--navy)}
+
+/* metric chips */
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+@media(max-width:760px){.metric-row{grid-template-columns:1fr}}
+.metric{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center;box-shadow:var(--shadow-sm)}
+.metric .num{font-family:'Plus Jakarta Sans';font-size:30px;font-weight:800;color:var(--blue-600)}
+.metric .lbl{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+/* criteria */
+.crit-good{border-left:4px solid var(--green)}
+.crit-bad{border-left:4px solid var(--red)}
+.crit-good h3{color:var(--green)}
+.crit-bad h3{color:var(--red)}
+
+/* decision cards */
+.decision{position:relative}
+.decision .badge{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+.badge.drop{background:var(--red-bg);color:var(--red)}
+.badge.pick{background:var(--green-bg);color:var(--green)}
+.decision.picked{border:1.5px solid var(--green);background:linear-gradient(180deg,#fff, #F4FCF7)}
+
+/* flows */
+.flow{counter-reset:step}
+.flow-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.flow-steps span{background:var(--blue-50);border:1px solid var(--blue-100);color:var(--navy-2);font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;position:relative}
+.flow-steps span::after{content:"→";margin-left:8px;color:var(--blue-500);font-weight:700}
+.flow-steps span:last-child::after{content:""}
+
+/* wireframes */
+.wire-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.wire-grid{grid-template-columns:1fr}}
+.wire figcaption{padding:14px 18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.wire figcaption b{color:var(--navy);display:block;font-size:14px;margin-bottom:3px}
+/* app mock variants */
+.app{display:grid;grid-template-columns:64px 1fr;min-height:280px}
+.app-side{background:var(--navy);padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.app-side i{height:8px;border-radius:5px;background:rgba(255,255,255,.25)}
+.app-side i.on{background:#fff;width:60%}
+.app-main{padding:16px;background:#F8FBFF}
+.app-row{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.app-row .line{height:8px;border-radius:5px;background:#E4EDF9;margin:4px 0}
+.app-row .line.short{width:55%}
+.app-row .line.thin{height:6px}
+.role{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.role.admin{background:var(--blue-100);color:var(--blue-600)}
+.role.member{background:var(--green-bg);color:var(--green)}
+.role.viewer{background:#F1F5F9;color:#64748B}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat-row .s{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat-row .s b{font-family:'Plus Jakarta Sans';font-size:18px;color:var(--navy);display:block}
+.stat-row .s small{font-size:11px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:96px;padding:8px 6px 0}
+.bars i{flex:1;background:linear-gradient(180deg,var(--blue-500),var(--blue-100));border-radius:6px 6px 0 0;display:block}
+.detail-head{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.btn{font-size:11.5px;font-weight:700;background:var(--blue-600);color:#fff;padding:6px 13px;border-radius:999px}
+
+/* timeline roadmap */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.phase{position:relative;margin-bottom:28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm)}
+.phase::before{content:"";position:absolute;left:-29px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--blue-500);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue-100)}
+.phase.p2::before{background:var(--amber)}
+.phase.p3::before{background:#6D28D9}
+.phase .ph-tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600)}
+.phase.p2 .ph-tag{color:var(--amber)}
+.phase.p3 .ph-tag{color:#6D28D9}
+.phase h3{margin:8px 0 6px;font-size:18px}
+.phase .goal{color:var(--muted);font-size:14px;margin-bottom:14px}
+.phase ul{padding-left:18px}
+.phase ul li{margin-bottom:7px;font-size:14.5px;color:var(--ink)}
+.phase ul li b{color:var(--navy)}
+
+/* learning three cards icons color */
+.card.good{border-top:3px solid var(--green)}
+.card.improve{border-top:3px solid var(--amber)}
+.card.learn{border-top:3px solid var(--blue-500)}
+
+/* PRD stories */
+.story{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.story .us{font-family:'Plus Jakarta Sans';font-weight:800;color:var(--blue-600);font-size:13px;letter-spacing:.05em}
+.story h4{font-size:15px;margin:8px 0 10px;line-height:1.45}
+.story ul{padding-left:17px}
+.story li{font-size:13.5px;color:var(--muted);margin-bottom:5px}
+
+/* notice banner */
+.notice{display:flex;gap:14px;align-items:flex-start;background:var(--amber-bg);border:1px solid #FBD9A3;color:var(--amber);border-radius:14px;padding:18px 22px;margin-bottom:28px;font-size:14.5px;font-weight:500}
+.notice b{color:var(--amber)}
+
+/* footer */
+footer{background:var(--navy);color:#B9CDF0;padding:44px 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+footer .brand{color:#fff}
+footer p{font-size:13px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="logo">WH</span><span>WorkHub</span></div>
+    <div class="nav-links">
+      <a href="#context">Bối cảnh</a>
+      <a href="#research">Nghiên cứu</a>
+      <a href="#goals">Mục tiêu</a>
+      <a href="#solution">Giải pháp</a>
+      <a href="#testing">Kiểm thử</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#lessons">Bài học</a>
+      <a href="#prd">PRD</a>
+    </div>
+    <span class="nav-tag">PM · Case Study</span>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Product Manager · Case Study · Dự án cá nhân</span>
+      <h1>WorkHub <span class="accent">—</span> Nền tảng quản lý công việc <span class="accent">&amp; nhóm làm việc</span></h1>
+      <p class="slogan">“Dễ dùng như công cụ miễn phí, đủ mạnh cho quản lý cấp doanh nghiệp.”</p>
+      <p class="lead">Một nền tảng quản lý công việc cân bằng giữa <b>tính dễ sử dụng</b> cho nhân viên và <b>phân quyền, bảo mật</b> cho quản lý — thay thế cách quản lý rải rác trên Zalo, Google Sheets và Gmail.</p>
+      <div class="meta-grid">
+        <div class="meta"><div class="k">Vai trò</div><div class="v">Product Manager</div></div>
+        <div class="meta"><div class="k">Thời lượng MVP</div><div class="v">8 tuần</div></div>
+        <div class="meta"><div class="k">Cách tiếp cận</div><div class="v">Nghiên cứu · MVP kiểm chứng giả thuyết</div></div>
+        <div class="meta"><div class="k">Người dùng</div><div class="v">Nhân viên · Quản lý · Admin</div></div>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">Kanban Board</span>
+        <span class="chip">Giao việc &amp; thông báo</span>
+        <span class="chip">Phân quyền vai trò</span>
+        <span class="chip">Bình luận &amp; tệp đính kèm</span>
+        <span class="chip">Bảng điều khiển tổng quan</span>
+      </div>
+    </div>
+
+    <!-- Hero visual: Kanban preview -->
+    <div class="mock reveal">
+      <div class="mock-bar"><i></i><i></i><i></i><span>WorkHub — Bảng công việc</span></div>
+      <div class="mock-body">
+        <div class="kcol">
+          <h5>Cần làm <em>4</em></h5>
+          <div class="kcard"><div class="t">Chuẩn bị nội dung bài đăng tháng 12</div><div class="foot"><span class="avatar"></span><span class="due">Hạn 18/12</span></div></div>
+          <div class="kcard"><div class="t">Tổng hợp phản hồi khách hàng Q4</div><div class="foot"><span class="avatar"></span><span class="due">Hạn 20/12</span></div></div>
+        </div>
+        <div class="kcol">
+          <h5>Đang thực hiện <em>3</em></h5>
+          <div class="kcard"><div class="t">Thiết kế trang onboarding mới</div><div class="foot"><span class="avatar"></span><span class="due ok">Đúng hạn</span></div></div>
+          <div class="kcard"><div class="t">Viết quy trình vận hành kho</div><div class="foot"><span class="avatar"></span><span class="due">Hạn 17/12</span></div></div>
+        </div>
+        <div class="kcol">
+          <h5>Hoàn thành <em>16</em></h5>
+          <div class="kcard"><div class="t">Kế hoạch ngân sách quý 1</div><div class="foot"><span class="avatar"></span><span class="due ok">Xong</span></div></div>
+          <div class="kcard"><div class="t">Tài liệu hướng dẫn sử dụng</div><div class="foot"><span class="avatar"></span><span class="due ok">Xong</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 01 CONTEXT ============ -->
+<section id="context">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01 · Bối cảnh &amp; Bài toán</span>
+      <h2>Hai phân khúc doanh nghiệp, hai kiểu nỗi đau khác nhau</h2>
+      <p>Khi phối hợp công việc giữa các phòng ban ngày càng phức tạp, doanh nghiệp vừa và nhỏ thiếu công cụ, còn doanh nghiệp lớn lại có công cụ nhưng nhân viên không dùng.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <span class="tag sme">Doanh nghiệp vừa &amp; nhỏ · 50–200 nhân sự</span>
+        <h3>Quản lý trên công cụ tách rời</h3>
+        <ul>
+          <li>Vẫn dùng Zalo, Google Sheets, Gmail để giao việc và theo dõi tiến độ.</li>
+          <li>Thông tin phân tán, dễ mất mát, khó tổng hợp báo cáo.</li>
+          <li>Chưa sẵn sàng đầu tư hệ thống chuyên nghiệp vì rào cản chi phí và độ phức tạp.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="tag big">Doanh nghiệp lớn · trên 200 nhân sự</span>
+        <h3>Có công cụ chuyên nghiệp nhưng ít người dùng</h3>
+        <ul>
+          <li>Đã đầu tư Jira, Microsoft Teams cho quy trình chuẩn.</li>
+          <li>Nhân viên phi kỹ thuật thấy hệ thống rườm rà, khó học, nên né tránh và quay lại dùng Zalo để giao việc.</li>
+          <li>Khoản đầu tư phần mềm có nguy cơ trở nên lãng phí do tỷ lệ áp dụng thấp.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <div class="ic">👤</div>
+        <h3>Quản lý / Trưởng bộ phận / Giám đốc</h3>
+        <p>Cần theo dõi tổng quan tiến độ, nhận báo cáo, đảm bảo bảo mật và phân quyền rõ ràng.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">🧑‍💻</div>
+        <h3>Nhân viên thực hiện</h3>
+        <p>Người trực tiếp nhận việc, cập nhật trạng thái và trao đổi công việc hàng ngày.</p>
+      </div>
+    </div>
+
+    <div class="quote reveal" style="margin-top:26px">
+      <p>“Doanh nghiệp vừa và nhỏ quản lý công việc trên các công cụ tách rời (Zalo, Google Sheets, Gmail) khiến thông tin phân tán, dễ mất mát và khó theo dõi tiến độ. Ngược lại, doanh nghiệp lớn dùng Jira, Microsoft Teams nhưng thường quá phức tạp, chi phí cao và nhân viên có tâm lý né tránh. Hệ quả: phối hợp nội bộ kém hiệu quả, tốn thời gian tổng hợp báo cáo thủ công và giảm tỷ lệ tuân thủ quy trình.”</p>
+      <div class="src">Problem Statement — WorkHub</div>
+    </div>
+
+    <div class="grid-3" style="margin-top:26px">
+      <div class="card reveal">
+        <h3>😓 Nhân viên</h3>
+        <ul>
+          <li>Mất thời gian tìm thông tin rải rác ở nhiều nơi.</li>
+          <li>Phải trả lại nhiều lần cùng một câu hỏi vì thông tin đã trôi đi trên Zalo.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>📊 Quản lý</h3>
+        <ul>
+          <li>Tốn nhiều giờ mỗi tuần để tổng hợp báo cáo thủ công từ nhiều nguồn.</li>
+          <li>Khó nắm tiến độ thực tế từng thành viên, dễ bỏ sót việc quan trọng gây trễ hạn.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>💼 Tác động kinh doanh</h3>
+        <ul>
+          <li>Năng suất giảm do thông tin không được tập trung tại một nơi.</li>
+          <li>Chi phí đào tạo nhân viên dùng công cụ phức tạp rất cao.</li>
+          <li>Tỷ lệ áp dụng công cụ thấp khiến đầu tư phần mềm bị lãng phí.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote light reveal" style="margin-top:26px">
+      <p>Giả thuyết ban đầu: Nếu xây dựng một nền tảng vừa dễ dùng như Trello, vừa có phân quyền và bảo mật cấp doanh nghiệp, các đội nhóm sẽ chuyển từ quản lý thủ công trên Zalo/Google Sheets sang sử dụng thường xuyên — giúp giảm thời gian tổng hợp báo cáo ≥ 50% và tăng tỷ lệ cập nhật trạng thái công việc ≥ 30%.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 RESEARCH ============ -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02 · Nghiên cứu &amp; Bằng chứng</span>
+      <h2>Lắng nghe trực tiếp người dùng trước khi xây dựng giải pháp</h2>
+      <p>Phỏng vấn 8 người thuộc cả hai phân khúc, kết hợp phân tích đối thủ để xác định khoảng trống thị trường.</p>
+    </div>
+
+    <div class="metric-row" style="margin-top:0;margin-bottom:26px">
+      <div class="metric"><div class="num">8</div><div class="lbl">Người tham gia phỏng vấn</div></div>
+      <div class="metric"><div class="num">3</div><div class="lbl">Trưởng bộ phận</div></div>
+      <div class="metric"><div class="num">2 + 3</div><div class="lbl">Quản lý dự án &amp; Nhân viên thực hiện</div></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        <p style="font-style:italic;color:var(--navy)">“Chúng tôi dùng Jira nhưng chỉ bộ phận IT dùng thực thụ, các phòng ban Marketing, Vận hành vẫn cứ dùng Zalo để giao việc. Mọi người không muốn mất cả buổi sáng chỉ để học cách tạo một task.”</p>
+        <div class="src" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--blue-600)">— Trưởng phòng Dự án · công ty 300 nhân sự</div>
+      </div>
+      <div class="card reveal">
+        <p style="font-style:italic;color:var(--navy)">“Tôi không cần nhiều tính năng phức tạp. Chỉ cần mọi người vào được, thấy việc của mình, cập nhật trạng thái là đủ. Tôi không có thời gian đào tạo cả đội về một hệ thống quá nặng.”</p>
+        <div class="src" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--blue-600)">— Giám đốc vận hành · công ty 60 nhân sự</div>
+      </div>
+      <div class="card reveal">
+        <p style="font-style:italic;color:var(--navy)">“Tôi ghét phải mở 4 ứng dụng mỗi lần để hoàn thành một công việc: Zalo nhận việc, Sheets xem tiến độ, Gmail nhận tài liệu, rồi lại quay lại Zalo để báo cáo xong.”</p>
+        <div class="src" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--blue-600)">— Nhân viên thực hiện · công ty 80 nhân sự</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card reveal"><h3>Insight 1</h3><p>Rào cản lớn nhất <b>không phải thiếu tính năng, mà là tính dễ sử dụng</b>. Công cụ nhiều tính năng nhưng quá phức tạp sẽ không bao giờ được dùng thực sự.</p></div>
+      <div class="card reveal"><h3>Insight 2</h3><p>Doanh nghiệp lớn cần <b>2 lớp trải nghiệm</b>: giao diện cực đơn giản cho nhân viên; dữ liệu chi tiết và bảo mật chặt chẽ cho cấp quản lý.</p></div>
+      <div class="card reveal"><h3>Insight 3</h3><p><b>Khả năng tích hợp quan trọng không kém</b> sản phẩm mới: người dùng không muốn bỏ thói quen nhiều năm, cần kết nối với công cụ họ đang dùng hàng ngày.</p></div>
+    </div>
+
+    <div style="margin-top:34px">
+      <h3 style="margin-bottom:14px;font-size:18px">Phân tích đối thủ cạnh tranh</h3>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Đối thủ</th><th>Thế mạnh chính</th><th>Điểm yếu — Cơ hội cho WorkHub</th></tr></thead>
+          <tbody>
+            <tr><td class="vendor">Trello</td><td><span class="strong">Giao diện đơn giản, cực kỳ dễ dùng</span></td><td><span class="weak">Quá cơ bản, thiếu phân quyền nâng cao, không dùng được cho quy mô doanh nghiệp lớn.</span></td></tr>
+            <tr><td class="vendor">ClickUp</td><td><span class="strong">Tính năng đa dạng, tùy biến rất cao</span></td><td><span class="weak">Giao diện quá phức tạp, đường cong học tập dài, người mới dễ choáng ngợp.</span></td></tr>
+            <tr><td class="vendor">Monday.com</td><td><span class="strong">Trực quan, báo cáo rất đẹp</span></td><td><span class="weak">Chi phí rất cao khi mở rộng quy mô cho toàn công ty.</span></td></tr>
+            <tr><td class="vendor">Jira</td><td><span class="strong">Quản lý dự án chuyên sâu, mạnh cho kỹ thuật</span></td><td><span class="weak">Rườm rà, cực kỳ khó dùng cho nhân viên không thuộc bộ phận IT.</span></td></tr>
+            <tr><td class="vendor">Base.vn</td><td><span class="strong">Hiểu quy trình đặc thù của doanh nghiệp Việt</span></td><td><span class="weak">Giao diện chưa đủ linh hoạt, nhiều giới hạn về khả năng tùy biến.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="quote light reveal" style="margin-top:24px">
+      <p>🎯 Khoảng trống thị trường: Chưa có giải pháp nào thực sự cân bằng 3 yếu tố — <b>dễ sử dụng cho mọi cấp bậc</b>, <b>đủ bảo mật cho doanh nghiệp</b>, và <b>chi phí hợp lý theo quy mô phát triển</b>.</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px">
+      <div class="card reveal">
+        <h3>⏱️ Ràng buộc</h3>
+        <ul>
+          <li><b>Thời gian:</b> MVP hoàn thành trong vòng 8 tuần.</li>
+          <li><b>Nguồn lực:</b> Dự án cá nhân, chưa có đội kỹ thuật thực sự triển khai.</li>
+          <li><b>Trải nghiệm:</b> Nhân viên mới chỉ cần tối đa 5 phút để tạo công việc đầu tiên.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>🔍 Giả định cần kiểm chứng</h3>
+        <ul>
+          <li>Người dùng thực sự sẵn sàng chuyển từ Zalo/Google Sheets sang nền tảng mới nếu nó đủ dễ dùng.</li>
+          <li>Tính dễ sử dụng có thực sự là yếu tố quyết định tần suất cập nhật công việc hay không.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 GOALS ============ -->
+<section id="goals">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03 · Mục tiêu &amp; Chỉ số thành công</span>
+      <h2>Đặt mục tiêu đo được, không chỉ mong muốn chung chung</h2>
+      <p>Mục tiêu cho người dùng và cho kinh doanh, kèm bộ chỉ số Leading / Lagging và ngưỡng thành công rõ ràng.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>👥 Mục tiêu cho người dùng</h3>
+        <p>Người dùng tạo, theo dõi và cập nhật công việc dễ dàng trong vòng <b>5 phút sau khi tạo tài khoản</b>; quản lý xem tổng quan tiến độ toàn đội mà không phải tổng hợp thủ công từ nhiều nguồn.</p>
+      </div>
+      <div class="card reveal">
+        <h3>📈 Mục tiêu kinh doanh</h3>
+        <p>Đạt tỷ lệ hoạt động hàng ngày <b>DAU/MAU ≥ 40%</b>; giảm thời gian tổng hợp báo cáo <b>≥ 50%</b>; tỷ lệ chuyển đổi từ gói miễn phí sang trả phí <b>≥ 8% trong 3 tháng</b>.</p>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric reveal"><div class="num">≥ 40%</div><div class="lbl">DAU/MAU — Tỷ lệ hoạt động hàng ngày</div></div>
+      <div class="metric reveal"><div class="num">−50%</div><div class="lbl">Thời gian tổng hợp báo cáo</div></div>
+      <div class="metric reveal"><div class="num">≥ 8%</div><div class="lbl">Chuyển đổi gói miễn phí → trả phí · 3 tháng</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:26px">
+      <div class="card reveal">
+        <h3>📉 Chỉ số Lagging — Kết quả cuối cùng</h3>
+        <ul>
+          <li>Tỷ lệ hoạt động hàng ngày (DAU/MAU)</li>
+          <li>Thời gian tổng hợp báo cáo</li>
+          <li>Tỷ lệ chuyển đổi gói trả phí</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>🚩 Chỉ số Leading — Chỉ số dẫn dắt</h3>
+        <ul>
+          <li>Thời gian trung bình học sử dụng</li>
+          <li>Tần suất cập nhật trạng thái công việc</li>
+          <li>Điểm dễ sử dụng (SUS)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card crit-good reveal">
+        <h3>✅ Định nghĩa thành công</h3>
+        <ul>
+          <li>Thời gian học sử dụng ≤ 5 phút.</li>
+          <li>Điểm SUS ≥ 75/100.</li>
+          <li>Tần suất cập nhật trạng thái tăng ≥ 30%.</li>
+        </ul>
+      </div>
+      <div class="card crit-bad reveal">
+        <h3>❌ Dấu hiệu thất bại</h3>
+        <ul>
+          <li>Thời gian học sử dụng &gt; 10 phút, hoặc điểm SUS &lt; 60/100.</li>
+          <li>Khi đó cần xem xét lại toàn bộ trải nghiệm sản phẩm thay vì tối ưu nhỏ lẻ.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 SOLUTION ============ -->
+<section id="solution" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04 · Giải pháp &amp; Quyết định ưu tiên</span>
+      <h2>Chọn hướng đi đúng, rồi thu nhỏ MVP để kiểm chứng</h2>
+      <p>Ba hướng giải pháp được cân nhắc; hướng tối giản tập trung vào nỗi đau cấp thiết nhất được lựa chọn.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card decision reveal">
+        <span class="badge drop">Loại bỏ</span>
+        <h3>Hướng 1 · Cải tiến công cụ hiện có</h3>
+        <p>Tùy biến Trello/ClickUp cho doanh nghiệp Việt.</p>
+        <p style="margin-top:8px"><b>Lý do:</b> Không sở hữu sản phẩm, không thể thay đổi sâu trải nghiệm cốt lõi.</p>
+      </div>
+      <div class="card decision reveal">
+        <span class="badge drop">Loại bỏ</span>
+        <h3>Hướng 2 · Nền tảng đầy đủ như Jira</h3>
+        <p>Xây dựng hệ thống quản lý dự án chuyên sâu toàn diện.</p>
+        <p style="margin-top:8px"><b>Lý do:</b> Quá phức tạp, đi ngược lại insight quan trọng về tính dễ sử dụng.</p>
+      </div>
+      <div class="card decision picked reveal">
+        <span class="badge pick">Được chọn</span>
+        <h3>Hướng 3 · Nền tảng cực kỳ đơn giản</h3>
+        <p>Tập trung vào việc tập trung thông tin và theo dõi công việc cơ bản.</p>
+        <p style="margin-top:8px"><b>Lý do:</b> Giải quyết đúng nỗi đau cấp thiết nhất, dễ kiểm chứng giả thuyết với chi phí thấp.</p>
+      </div>
+    </div>
+
+    <!-- MoSCoW -->
+    <div style="margin-top:34px">
+      <h3 style="margin-bottom:14px;font-size:18px">Xác định MVP theo MoSCoW</h3>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Ưu tiên</th><th>Tính năng</th><th>Mô tả ngắn</th><th>Giải quyết nỗi đau</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag sme">P0 · Must have</span></td><td class="vendor">Bảng công việc &amp; Kanban Board</td><td>Tạo / xem / sửa / xóa công việc; kéo thả thay đổi trạng thái</td><td>Thay thế Google Sheets / Zalo theo dõi tiến độ</td></tr>
+            <tr><td><span class="tag sme">P0 · Must have</span></td><td class="vendor">Giao việc &amp; Thông báo</td><td>Giao cho thành viên, đặt hạn chót, nhận thông báo khi có cập nhật</td><td>Thông tin không bị trôi mất trên Zalo</td></tr>
+            <tr><td><span class="tag sme">P0 · Must have</span></td><td class="vendor">Phân quyền theo vai trò &amp; phòng ban</td><td>Admin quản lý thành viên; chỉ xem được thông tin trong phạm vi quyền hạn</td><td>Đáp ứng yêu cầu bảo mật cơ bản của doanh nghiệp</td></tr>
+            <tr><td><span class="tag sme">P0 · Must have</span></td><td class="vendor">Bình luận &amp; Tệp đính kèm</td><td>Trao đổi trực tiếp trên từng công việc, đính kèm tài liệu liên quan</td><td>Không cần chuyển đổi giữa nhiều ứng dụng</td></tr>
+            <tr><td><span class="tag sme">P0 · Must have</span></td><td class="vendor">Bảng điều khiển tổng quan</td><td>Xem tổng quan tiến độ, công việc quá hạn, hiệu suất hoàn thành</td><td>Quản lý không cần tổng hợp thủ công nữa</td></tr>
+            <tr><td><span class="tag" style="background:var(--amber-bg);color:var(--amber)">P1 · Should have</span></td><td class="vendor">Báo cáo cơ bản</td><td>Xuất báo cáo tiến độ theo tuần / tháng</td><td>Cải thiện sau khi kiểm chứng core MVP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card reveal" style="margin-top:16px;border-left:4px solid var(--red)">
+        <h3 style="color:var(--red)">❌ Tính năng KHÔNG làm trong MVP</h3>
+        <ul>
+          <li>Quy trình làm việc tùy chỉnh nâng cao</li>
+          <li>Tích hợp sâu với phần mềm thứ ba</li>
+          <li>Biểu đồ phân tích nâng cao</li>
+        </ul>
+        <p style="margin-top:10px"><b>Lý do cắt bỏ:</b> Chưa phải điều kiện để kiểm chứng giả thuyết cốt lõi về tính dễ sử dụng. Tập trung vào MVP giúp giảm chi phí và thời gian đưa sản phẩm ra thị trường, kiểm chứng trước khi đầu tư thêm.</p>
+      </div>
+    </div>
+
+    <!-- User flows -->
+    <h3 style="margin:34px 0 14px;font-size:18px">User Flow — Ba luồng chính</h3>
+    <div class="grid-3">
+      <div class="card flow reveal">
+        <h3>🧑‍💼 Nhân viên nhận &amp; cập nhật việc</h3>
+        <div class="flow-steps">
+          <span>Đăng nhập</span><span>Nhận thông báo việc mới</span><span>Mở chi tiết công việc</span><span>Xem tài liệu &amp; trao đổi</span><span>Cập nhật trạng thái</span><span>Bình luận phản hồi</span>
+        </div>
+        <p style="margin-top:12px">Thiết kế ngắn để giảm số bước và điểm ma sát — nhân viên dễ né tránh nếu thao tác quá phức tạp.</p>
+      </div>
+      <div class="card flow reveal">
+        <h3>👨‍💼 Quản lý xem tổng quan &amp; giao việc</h3>
+        <div class="flow-steps">
+          <span>Đăng nhập</span><span>Bảng điều khiển</span><span>Xem việc quá hạn &amp; tiến độ đội</span><span>Tạo / giao việc mới</span><span>Kiểm tra sau khi cập nhật</span>
+        </div>
+        <p style="margin-top:12px">Quản lý nắm tình hình tổng quan ngay tại một màn hình thay vì hỏi từng thành viên.</p>
+      </div>
+      <div class="card flow reveal">
+        <h3>👩‍💻 Admin quản lý thành viên &amp; phòng ban</h3>
+        <div class="flow-steps">
+          <span>Đăng nhập tài khoản Admin</span><span>Trang Cài đặt</span><span>Thêm / xóa thành viên</span><span>Phân quyền từng người</span>
+        </div>
+        <p style="margin-top:12px">Phân quyền gọn gàng, đảm bảo ai thấy gì và được sửa gì đều rõ ràng.</p>
+      </div>
+    </div>
+
+    <!-- Wireframes -->
+    <h3 style="margin:38px 0 16px;font-size:18px">Wireframe &amp; Bố cục 4 màn hình chính</h3>
+    <div class="wire-grid">
+
+      <figure class="mock wire reveal">
+        <div class="mock-bar"><i></i><i></i><i></i><span>1 · Trang chủ / Bảng Kanban</span></div>
+        <div class="app">
+          <div class="app-side"><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="app-main">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><span class="btn">+ Tạo công việc mới</span></div>
+            <div class="kcol" style="margin-bottom:10px"><h5>Cần làm <em>4</em></h5><div class="kcard"><div class="t">Tên công việc · Người phụ trách · Hạn chót</div></div><div class="kcard"><div class="t">Thẻ kéo thả giữa các cột</div></div></div>
+            <div class="kcol"><h5>Đang thực hiện → Hoàn thành</h5><div class="kcard"><div class="t">Trạng thái được cập nhật ngay lập tức</div></div></div>
+          </div>
+        </div>
+        <figcaption><b>Màn hình 1 — Bảng Kanban</b>3 cột: Cần làm → Đang thực hiện → Hoàn thành; mỗi thẻ hiển thị tên, người phụ trách, hạn chót; nút “+ Tạo công việc mới” nổi bật góc trên bên phải.</figcaption>
+      </figure>
+
+      <figure class="mock wire reveal">
+        <div class="mock-bar"><i></i><i></i><i></i><span>2 · Chi tiết công việc</span></div>
+        <div class="app-main" style="min-height:280px">
+          <div class="detail-head"><div><div class="line" style="width:150px"></div><div class="line thin short"></div></div><span class="btn">Đổi trạng thái</span></div>
+          <div class="app-row"><div class="line"></div><div class="line short"></div><div class="line thin" style="width:80%"></div></div>
+          <div class="app-row"><div class="line short" style="width:40%"></div><div style="font-size:11px;color:var(--muted);margin-top:6px">📎 Tệp đính kèm: proposal.pdf · ảnh.png</div></div>
+          <div class="app-row"><div class="line short"></div><div class="line thin" style="width:70%"></div></div>
+          <div class="app-row" style="margin-bottom:0"><div class="line short"></div><div class="line thin" style="width:55%"></div></div>
+        </div>
+        <figcaption><b>Màn hình 2 — Chi tiết công việc</b>Mô tả, tệp đính kèm và bình luận tập trung tại một màn hình — không cần chuyển qua Zalo hay Gmail để tìm tài liệu.</figcaption>
+      </figure>
+
+      <figure class="mock wire reveal">
+        <div class="mock-bar"><i></i><i></i><i></i><span>3 · Bảng điều khiển — dành cho quản lý</span></div>
+        <div class="app-main" style="min-height:280px">
+          <div class="stat-row">
+            <div class="s"><b>24</b><small>Tổng công việc</small></div>
+            <div class="s"><b style="color:var(--red)">3</b><small>Quá hạn</small></div>
+            <div class="s"><b style="color:var(--green)">16</b><small>Đã hoàn thành</small></div>
+          </div>
+          <div class="app-row"><div class="line short" style="width:35%"></div></div>
+          <div class="bars">
+            <i style="height:55%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:90%"></i><i style="height:65%"></i><i style="height:48%"></i>
+          </div>
+          <p style="font-size:11px;color:var(--muted);padding:4px 6px">Tiến độ theo từng thành viên · nhấp vào việc quá hạn để xem chi tiết</p>
+        </div>
+        <figcaption><b>Màn hình 3 — Bảng điều khiển</b>Các thẻ số liệu lớn, dễ đọc; biểu đồ tiến độ theo thành viên; nút nhanh xem chi tiết công việc trễ hạn.</figcaption>
+      </figure>
+
+      <figure class="mock wire reveal">
+        <div class="mock-bar"><i></i><i></i><i></i><span>4 · Cài đặt &amp; phân quyền — dành cho Admin</span></div>
+        <div class="app-main" style="min-height:280px">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><span class="btn">+ Thêm thành viên</span></div>
+          <div class="app-row" style="display:flex;justify-content:space-between;align-items:center"><span>Nguyễn Văn A · Trưởng phòng</span><span class="role admin">Admin</span></div>
+          <div class="app-row" style="display:flex;justify-content:space-between;align-items:center"><span>Trần Thị B · Marketing</span><span class="role member">Thành viên</span></div>
+          <div class="app-row" style="display:flex;justify-content:space-between;align-items:center"><span>Lê Văn C · Kế toán</span><span class="role viewer">Người xem</span></div>
+          <div class="app-row" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0"><span>Phạm Thị D · Vận hành</span><span class="role member">Thành viên</span></div>
+        </div>
+        <figcaption><b>Màn hình 4 — Cài đặt &amp; phân quyền</b>Danh sách thành viên theo phòng ban; đổi vai trò Admin / Thành viên / Người xem; người xem chỉ được xem, không chỉnh sửa.</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 TESTING ============ -->
+<section id="testing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05 · Kế hoạch kiểm chứng &amp; Kiểm thử</span>
+      <h2>Kiểm tra giả thuyết bằng cách quan sát người dùng thật</h2>
+    </div>
+
+    <div class="notice reveal">
+      <span>⚠️</span>
+      <div><b>Lưu ý:</b> Đây là kế hoạch kiểm thử dự kiến, chưa được thực hiện thực tế. Mục tiêu không phải đánh giá sản phẩm đẹp hay không, mà là kiểm tra xem nó có thực sự giải quyết được nỗi đau của người dùng hay không.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>🎯 Mục đích kiểm chứng</h3>
+        <p>Kiểm chứng giả thuyết cốt lõi: <b>“Người dùng sẽ chuyển sang dùng WorkHub nếu nó dễ dùng nhưng vẫn đủ tính năng quản lý.”</b></p>
+      </div>
+      <div class="card reveal">
+        <h3>👥 Đối tượng kiểm thử — 10 người dùng</h3>
+        <ul>
+          <li><b>5 Nhân viên thực hiện:</b> thường xuyên nhận, cập nhật việc trên Zalo, Google Sheets hàng ngày.</li>
+          <li><b>5 Quản lý / Trưởng bộ phận:</b> thường xuyên tổng hợp báo cáo, theo dõi tiến độ đội nhóm.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 14px;font-size:18px">Quy trình tiến hành kiểm thử</h3>
+    <div class="grid-3">
+      <div class="card reveal"><h3>Bước 1 · Giới thiệu (3 phút)</h3><ul><li>Giải thích ngắn gọn: không có đáp án đúng/sai, chỉ cần làm theo cảm nhận thực tế.</li><li>Yêu cầu người dùng nói suy nghĩ trong lúc thực hiện (think-aloud).</li></ul></div>
+      <div class="card reveal"><h3>Bước 2 · Giao nhiệm vụ (10 phút)</h3><ul><li>Đăng nhập, tạo công việc đầu tiên, giao cho thành viên khác, đặt hạn chót.</li><li>Mở công việc, đính kèm tài liệu, cập nhật trạng thái.</li><li>Nhóm quản lý: vào bảng điều khiển tìm công việc đang trễ hạn.</li></ul></div>
+      <div class="card reveal"><h3>Bước 3 · Khảo sát &amp; phỏng vấn (7 phút)</h3><ul><li>Điền bảng khảo sát SUS.</li><li>Trả lời câu hỏi so sánh với công cụ đang dùng hiện tại.</li></ul></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>🧪 1 · Usability Test</h3>
+        <ul>
+          <li>Bắt đầu bấm đồng hồ ngay khi đăng nhập lần đầu; dừng khi hoàn thành công việc đầu tiên.</li>
+          <li>Ghi lại các điểm dừng, bối rối, phải hỏi lại hoặc phải đoán thao tác.</li>
+          <li>Quan sát: có mất lâu tìm nút “Tạo công việc” không? Có hiểu nghĩa các trạng thái không? Có biết cách đính kèm tệp không?</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>📋 2 · Khảo sát SUS — System Usability Scale</h3>
+        <ul>
+          <li>Tôi nghĩ sẽ thường xuyên sử dụng hệ thống này.</li>
+          <li>Tôi thấy hệ thống không phức tạp.</li>
+          <li>Tôi cảm thấy hệ thống dễ sử dụng.</li>
+          <li>Tôi nghĩ mình cần hỗ trợ của người khác để dùng hệ thống.</li>
+          <li>Các chức năng của hệ thống được tích hợp tốt với nhau.</li>
+        </ul>
+        <p style="margin-top:10px">Tổng điểm được quy về thang 100.</p>
+      </div>
+    </div>
+    <div class="card reveal" style="margin-top:18px">
+      <h3>💬 3 · So sánh với công cụ hiện tại</h3>
+      <ul>
+        <li>So với Zalo / Sheets / Jira, tạo và cập nhật công việc trên WorkHub dễ hơn hay khó hơn?</li>
+        <li>Điều gì làm bạn khó chịu nhất khi thử sản phẩm?</li>
+        <li>Nếu công ty triển khai WorkHub, bạn có sẵn sàng thay công cụ hiện tại không? Tại sao?</li>
+      </ul>
+    </div>
+
+    <h3 style="margin:30px 0 14px;font-size:18px">Tiêu chí đánh giá thành công &amp; thất bại</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>✅ Thành công</th><th>🟡 Cần cải thiện</th><th>❌ Thất bại</th></tr></thead>
+        <tbody>
+          <tr><td class="vendor">Thời gian tạo công việc đầu tiên</td><td><span class="strong">≤ 5 phút</span></td><td>5 – 10 phút</td><td><span class="weak">&gt; 10 phút</span></td></tr>
+          <tr><td class="vendor">Điểm SUS</td><td><span class="strong">≥ 75/100</span></td><td>60 – 74</td><td><span class="weak">&lt; 60</span></td></tr>
+          <tr><td class="vendor">Ý định sử dụng thay thế</td><td><span class="strong">≥ 7/10 người cân nhắc</span></td><td>5 – 6/10 người</td><td><span class="weak">&lt; 5/10 người</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3" style="margin-top:24px">
+      <div class="card crit-good reveal"><h3>Nếu đạt thành công</h3><p>Tiếp tục phát triển Phase 2, bắt đầu thiết kế các tính năng tích hợp.</p></div>
+      <div class="card reveal" style="border-left:4px solid var(--amber)"><h3 style="color:var(--amber)">Nếu ở mức cần cải thiện</h3><p>Quay lại wireframe, đơn giản hóa thêm các luồng thao tác trước khi tiếp tục.</p></div>
+      <div class="card crit-bad reveal"><h3>Nếu ở mức thất bại</h3><p>Quay lại nghiên cứu người dùng, xem lại bản thân giả thuyết ban đầu có đúng hay không.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 ROADMAP ============ -->
+<section id="roadmap" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06 · Roadmap &amp; Tương lai</span>
+      <h2>Land &amp; Expand — chứng minh giá trị ở đội nhỏ, mở rộng dần</h2>
+      <p>Bắt đầu từ nhu cầu cơ bản nhất của một đội nhóm nhỏ, chứng minh giá trị thực tế, sau đó mở rộng ra toàn bộ phòng ban và quy mô công ty — không cố làm tất cả ngay từ ngày đầu.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="phase reveal">
+        <span class="ph-tag">🟢 Phase 1 · MVP · Tuần 1 – 8</span>
+        <h3>Kiểm chứng giả thuyết cốt lõi</h3>
+        <p class="goal">Mục tiêu: “Người dùng sẽ chuyển sang dùng WorkHub nếu nó dễ dùng nhưng vẫn đủ tính năng quản lý.”</p>
+        <ul>
+          <li><b>Bảng công việc &amp; Kanban Board:</b> tạo, xem, sửa, xóa công việc; kéo thả đổi trạng thái; hiển thị tên, người phụ trách, hạn chót.</li>
+          <li><b>Giao việc, thông báo &amp; hạn chót:</b> admin giao việc, ghi nhận hạn chót, thông báo khi có cập nhật.</li>
+          <li><b>Phân quyền theo vai trò &amp; phòng ban:</b> Admin xem toàn bộ; Thành viên xem/cập nhật việc thuộc phạm vi; Người xem chỉ đọc.</li>
+          <li><b>Bình luận &amp; tệp đính kèm:</b> trao đổi tập trung ngay trên công việc; đính kèm tài liệu, hình ảnh.</li>
+          <li><b>Bảng điều khiển tổng quan:</b> số việc mới, đang thực hiện, hoàn thành, quá hạn cho quản lý nắm nhanh tình hình.</li>
+        </ul>
+      </div>
+
+      <div class="phase p2 reveal">
+        <span class="ph-tag">🟡 Phase 2 · Nâng cấp trải nghiệm &amp; Tích hợp · Tuần 9 – 16</span>
+        <h3>Giảm điểm ma sát khi chuyển đổi giữa các ứng dụng</h3>
+        <p class="goal">Mục tiêu: Nâng cao trải nghiệm cho các đội nhóm đã quen sử dụng sản phẩm.</p>
+        <ul>
+          <li><b>Đăng nhập Google / Microsoft 365:</b> một cú nhấp, giảm tỷ lệ bỏ sót ở bước đăng ký.</li>
+          <li><b>Thông báo Zalo / Email:</b> không còn cảnh “quên mở WorkHub nên không biết có việc mới”.</li>
+          <li><b>Mẫu quy trình theo ngành:</b> Marketing, Vận hành, Kinh doanh — chọn mẫu và tùy chỉnh nhẹ.</li>
+          <li><b>Báo cáo chi tiết, xuất Excel / PDF:</b> báo cáo theo tuần, tháng để trình cấp trên.</li>
+        </ul>
+      </div>
+
+      <div class="phase p3 reveal">
+        <span class="ph-tag">🔵 Phase 3 · Mở rộng &amp; Tối ưu doanh nghiệp · Sau tuần 16</span>
+        <h3>Phục vụ quy mô toàn công ty</h3>
+        <p class="goal">Mục tiêu: Khi đội nhỏ đã chấp nhận sản phẩm, xây dựng tính năng cho quy mô lớn.</p>
+        <ul>
+          <li><b>Báo cáo phân tích hiệu suất nâng cao:</b> thời gian trung bình hoàn thành theo người/phòng ban, xác định điểm nghẽn quy trình.</li>
+          <li><b>Tích hợp Jira, Trello, Base.vn:</b> WorkHub làm lớp trải nghiệm đơn giản cho nhân viên, bộ phận kỹ thuật vẫn dùng Jira.</li>
+          <li><b>AI tóm tắt tiến độ &amp; đề xuất phân bổ công việc:</b> tóm tắt tình hình đội nhóm trong vài dòng; gợi ý phân bổ hợp lý.</li>
+          <li><b>Quản lý ngân sách &amp; chi phí dự án:</b> so sánh chi phí thực tế với dự trù, đo năng suất theo chi phí.</li>
+          <li><b>API kết nối hệ thống nội bộ:</b> giúp đội kỹ thuật của doanh nghiệp lớn tự kết nối với hệ thống đặc thù riêng.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 LESSONS ============ -->
+<section id="lessons">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">07 · Bài học rút ra</span>
+      <h3 style="font-size:clamp(24px,3vw,32px);font-weight:800;color:var(--navy);margin-bottom:12px">Phản ánh sau vòng làm việc đầu tiên</h3>
+    </div>
+    <div class="grid-3">
+      <div class="card good reveal">
+        <h3>✅ Điều đã làm tốt</h3>
+        <ul>
+          <li>Không lao vào xây dựng giải pháp ngay, mà bắt đầu từ nghiên cứu người dùng và phát hiện insight về tính dễ sử dụng.</li>
+          <li>Biết cách cắt bỏ tính năng để xây dựng MVP nhỏ nhất có thể kiểm chứng giả thuyết.</li>
+          <li>Xác định rõ chỉ số dẫn dắt (leading), không chỉ chờ kết quả cuối cùng.</li>
+        </ul>
+      </div>
+      <div class="card improve reveal">
+        <h3>⚠️ Nếu làm lại sẽ cải thiện</h3>
+        <ul>
+          <li>Phỏng vấn nhiều nhân viên thực hiện hơn — người dùng sản phẩm hàng ngày.</li>
+          <li>Làm usability test sớm hơn, ngay sau khi có wireframe thay vì chờ MVP hoàn chỉnh.</li>
+          <li>Đầu tư thêm cho cách khuyến khích chuyển đổi từ thói quen cũ (Zalo/Sheets) sang nền tảng mới.</li>
+        </ul>
+      </div>
+      <div class="card learn reveal">
+        <h3>📌 Điều đã học được</h3>
+        <p>Vấn đề cốt lõi của quản lý công việc <b>không phải thiếu tính năng, mà là thiếu cân bằng giữa sức mạnh quản lý và tính dễ sử dụng</b>. Sản phẩm nhiều tính năng nhưng quá phức tạp sẽ không được sử dụng — đôi khi giải pháp đơn giản nhất lại là giải pháp hiệu quả nhất. 🚀</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 PRD APPENDIX ============ -->
+<section id="prd" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">08 · Phụ lục — PRD rút gọn</span>
+      <h2>Mục tiêu sản phẩm, User Stories &amp; UAT Test Cases</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        <h3>🎯 Mục tiêu sản phẩm</h3>
+        <p>Nền tảng quản lý công việc đơn giản, dễ dùng, đủ phân quyền cơ bản để đội nhóm tập trung toàn bộ thông tin tại một nơi, thay cho cách quản lý rải rác trên Zalo, Google Sheets.</p>
+      </div>
+      <div class="card reveal">
+        <h3>👥 Người dùng chính</h3>
+        <ul>
+          <li><b>Nhân viên thực hiện:</b> xem, cập nhật, bình luận công việc được giao.</li>
+          <li><b>Quản lý / Trưởng bộ phận:</b> tạo, giao, theo dõi tổng quan tiến độ.</li>
+          <li><b>Admin:</b> quản lý thành viên, phân quyền, tạo/xóa phòng ban.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>🧩 Business Rules</h3>
+        <ul>
+          <li>Chỉ Admin mới thêm/xóa thành viên và đổi phân quyền.</li>
+          <li>Thành viên chỉ xem và chỉnh sửa công việc thuộc phạm vi của mình.</li>
+          <li>Mọi thay đổi trạng thái, bình luận đều được lưu lịch sử.</li>
+          <li>Chỉ người được giao việc hoặc Admin mới cập nhật được trạng thái.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:32px 0 14px;font-size:18px">User Stories &amp; Acceptance Criteria</h3>
+    <div class="grid-3">
+      <div class="story reveal"><div class="us">US1 · NHÂN VIÊN</div><h4>Xem danh sách công việc của mình</h4><ul><li>Thấy tất cả việc được giao trên bảng Kanban.</li><li>Mỗi việc hiển thị tên, người giao, hạn chót, trạng thái.</li><li>Phân loại theo Cần làm / Đang thực hiện / Hoàn thành.</li></ul></div>
+      <div class="story reveal"><div class="us">US2 · NHÂN VIÊN</div><h4>Cập nhật trạng thái công việc</h4><ul><li>Kéo thả trên Kanban hoặc chọn nút đổi trạng thái.</li><li>Trạng thái được lưu ngay lập tức.</li><li>Quản lý thấy trạng thái mới trên bảng điều khiển.</li></ul></div>
+      <div class="story reveal"><div class="us">US3 · NHÂN VIÊN</div><h4>Bình luận &amp; đính kèm tài liệu</h4><ul><li>Viết bình luận ngay tại trang chi tiết công việc.</li><li>Tải lên file, hình ảnh đính kèm.</li><li>Bình luận và tệp hiển thị theo thứ tự thời gian.</li></ul></div>
+      <div class="story reveal"><div class="us">US4 · QUẢN LÝ</div><h4>Tạo và giao công việc cho thành viên</h4><ul><li>Nhấn “Tạo công việc mới”.</li><li>Nhập tên, mô tả, chọn người phụ trách, đặt hạn chót.</li><li>Thành viên được giao nhận được thông báo.</li></ul></div>
+      <div class="story reveal"><div class="us">US5 · QUẢN LÝ</div><h4>Xem bảng điều khiển tổng quan</h4><ul><li>Hiển thị tổng số việc, việc quá hạn, việc hoàn thành.</li><li>Nhấp vào việc quá hạn để xem chi tiết.</li></ul></div>
+      <div class="story reveal"><div class="us">US6 · ADMIN</div><h4>Thêm/xóa thành viên và phân quyền</h4><ul><li>Xem danh sách toàn bộ thành viên trong phòng ban.</li><li>Đổi vai trò: Admin / Thành viên / Người xem.</li><li>Người xem chỉ được xem, không chỉnh sửa.</li></ul></div>
+    </div>
+
+    <h3 style="margin:32px 0 14px;font-size:18px">UAT Test Cases</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>ID</th><th>Test case</th><th>Kết quả mong đợi</th></tr></thead>
+        <tbody>
+          <tr><td class="vendor">TC01</td><td>Đăng nhập tài khoản nhân viên → vào trang chủ xem danh sách việc được giao</td><td>Tất cả công việc được giao hiển thị rõ trên bảng Kanban.</td></tr>
+          <tr><td class="vendor">TC02</td><td>Mở việc ở “Cần làm”, kéo thả sang “Đang thực hiện”</td><td>Trạng thái được thay đổi và lưu lại ngay lập tức.</td></tr>
+          <tr><td class="vendor">TC03</td><td>Mở chi tiết công việc, viết bình luận và tải lên một file, lưu</td><td>Bình luận và tệp đính kèm hiển thị ngay dưới công việc.</td></tr>
+          <tr><td class="vendor">TC04</td><td>Đăng nhập quản lý → “Tạo công việc mới” → nhập thông tin, chọn người phụ trách, đặt hạn chót, lưu</td><td>Công việc tạo thành công; thành viên được giao nhìn thấy việc đó.</td></tr>
+          <tr><td class="vendor">TC05</td><td>Đăng nhập quản lý → vào trang Bảng điều khiển</td><td>Hiển thị tổng số công việc, việc quá hạn, việc hoàn thành.</td></tr>
+          <tr><td class="vendor">TC06</td><td>Admin đổi vai trò một người từ “Thành viên” sang “Người xem”, đăng nhập lại bằng tài khoản đó</td><td>Người này chỉ có quyền xem, không cập nhật hay bình luận được.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="logo">WH</span><span>WorkHub</span></div>
+    <p>Product Manager Case Study · Dự án cá nhân · MVP 8 tuần<br>“Dễ dùng như công cụ miễn phí, đủ mạnh cho quản lý cấp doanh nghiệp.”</p>
+    <p>Kế hoạch kiểm thử trong tài liệu là kế hoạch dự kiến, chưa thực hiện thực tế.</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+(function(){
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('show'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  },{threshold:0.05, rootMargin:'0px 0px 400px 0px'});
+  els.forEach(function(el){ io.observe(el); });
+  // Safety fallback: never leave content hidden in print, full-page capture or unsupported environments
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('show'); }); }, 500);
+})();
+</script>
+</body>
+</html>
